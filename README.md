@@ -7,7 +7,7 @@ The [Pera Wallet](https://perawallet.app) adapter for [use-wallet](https://githu
 
 It wraps [`@perawallet/connect`](https://github.com/perawallet/connect), so one adapter covers the Pera mobile app (WalletConnect), Pera Web and the Pera browser extension.
 
-## Installation
+## Install
 
 ```bash
 pnpm add @txnlab/use-wallet @perawallet/use-wallet-pera algosdk
@@ -40,7 +40,7 @@ pera({
 
 The adapter supports MainNet and TestNet, transaction signing (`signTransactions` and `transactionSigner`) and ARC-60 data signing (`signData`).
 
-## Empty signatures
+### Empty signatures
 
 With use-wallet 5.1 or later, the adapter asks Pera for each account's empty signature right after `connect()` and sets it as `WalletAccount.emptySignature`. It tells your app the account's type, and `emptyTransactionSigner` uses it to simulate with the right signature shape for fees. Pera answers without prompting the user.
 
@@ -50,7 +50,7 @@ With use-wallet 5.1 or later, the adapter asks Pera for each account's empty sig
 - With use-wallet 5.0, the adapter doesn't ask.
 - A Falcon-1024 account's empty signature also lets `signData` sign with the `falcon-1024-det` scheme, from use-wallet 5.1.0-next.2. Pera versions that can't sign Falcon ARC-60 yet reject the request.
 
-## Migrating from `@txnlab/use-wallet-pera`
+### Migrating from `@txnlab/use-wallet-pera`
 
 Swap the package and the import. Nothing else changes:
 
@@ -69,7 +69,7 @@ What's different from the TxnLab package:
 - **A strict response count.** If the wallet returns a different number of signed transactions than it was asked for, `signTransactions` throws instead of returning a misaligned array.
 - **Sharing an app with other WalletConnect wallets.** From connect 1.7, Pera keeps its WalletConnect session under its own storage key, so it no longer competes with other WalletConnect v1 wallets for the shared one. Pera's session also resumes on page load while another wallet is active.
 
-## Error handling
+### Error handling
 
 ```ts
 import { SignTxnsError } from "@txnlab/use-wallet";
@@ -86,6 +86,10 @@ try {
 ## Contributing
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md). Report security issues through GitHub private vulnerability reporting on this repository, not in a public issue.
+
+## Security
+
+Please report vulnerabilities privately, never in a public issue. See the [security policy](https://github.com/perawallet/.github/blob/main/SECURITY.md).
 
 ## License
 
