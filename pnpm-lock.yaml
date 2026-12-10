@@ -16,8 +16,8 @@ importers:
         version: 1.10.2(algosdk@3.8.0)
     devDependencies:
       '@txnlab/use-wallet':
-        specifier: 5.1.0-next.1
-        version: 5.1.0-next.1(algosdk@3.8.0)
+        specifier: 5.4.3
+        version: 5.4.3(algosdk@3.8.0)
       '@types/node':
         specifier: ^22.0.0
         version: 22.20.4
@@ -747,11 +747,11 @@ packages:
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
-  '@tanstack/store@0.11.1':
-    resolution: {integrity: sha512-mzTOBhypOuDJAy/D8n2MfUZ1HFkXnmSETviRyhqEC8LUE7/IZQExOTxMANj3KjTofYTkFNpBY67qaVrT41YccA==}
+  '@tanstack/store@0.11.3':
+    resolution: {integrity: sha512-/Mt3h2Qe67HmRMc5SJ+8jM2Fp7O4fBbwOlS0ujUvx34KgAvkvdLSHrJatv0PJG5fbvlDsACTawMMY4ptCpVI8w==}
 
-  '@txnlab/use-wallet@5.1.0-next.1':
-    resolution: {integrity: sha512-spu3aqeKqEtQuKXytsDRjz7uc++1v6SQsUtL2i8wNxsJulTj7oa7m7kwsyDcj/FUkePwpL4KBBrGb/3w80QKeg==}
+  '@txnlab/use-wallet@5.4.3':
+    resolution: {integrity: sha512-soy3tnmd734qVbBx8pH/pJCviD4uPkJI45MJldKuQb04wh4D/KXieYZOW1nI34TYb2Gs6IYmw2cbGaO+lXXZ/A==}
     engines: {node: '>=22'}
     peerDependencies:
       algosdk: ^3.7.0
@@ -1076,6 +1076,7 @@ packages:
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -2289,11 +2290,11 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@tanstack/store@0.11.1': {}
+  '@tanstack/store@0.11.3': {}
 
-  '@txnlab/use-wallet@5.1.0-next.1(algosdk@3.8.0)':
+  '@txnlab/use-wallet@5.4.3(algosdk@3.8.0)':
     dependencies:
-      '@tanstack/store': 0.11.1
+      '@tanstack/store': 0.11.3
       algosdk: 3.8.0
       tweetnacl: 1.0.3
 
