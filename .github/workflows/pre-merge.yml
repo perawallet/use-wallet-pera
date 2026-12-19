@@ -62,8 +62,10 @@ jobs:
         run: |
           pnpm exec publint
           pnpm pack --out /tmp/pkg.tgz
-          tar -tzf /tmp/pkg.tgz | grep -v '^package/\(dist/\|package.json\|README.md\|LICENSE\)' \
-            && { echo "Unexpected files in tarball"; exit 1; } || true
+          if tar -tzf /tmp/pkg.tgz | grep -v '^package/\(dist/\|package.json\|README.md\|LICENSE\)'; then
+            echo "Unexpected files in tarball"
+            exit 1
+          fi
 
       - name: Test with coverage
         run: pnpm test:coverage
