@@ -9,3 +9,11 @@ strictPeerDependencies: true
 
 overrides:
   minimatch@>=7.0.0 <11.0.8: ^11.0.8
+
+# pnpm 11+ no longer reads ignore-scripts from .npmrc.
+ignoreScripts: true
+
+# Don't install the agent skills tsdown ships.
+permissions:
+  tsdown:
+    skills: false
