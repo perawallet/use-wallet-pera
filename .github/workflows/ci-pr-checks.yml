@@ -1,0 +1,93 @@
+name: CI / PR Checks
+
+on:
+  pull_request:
+
+# Least-privilege default. Jobs that need more should override locally.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5.0.0
+
+      - name: Setup Node
+        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version-file: ".tool-versions"
+          cache: "pnpm"
+
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Format check
+        run: pnpm format:check
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Build
+        run: pnpm build
+
+      # publint validates the published package shape (exports map, types);
+      # the tarball grep ensures nothing beyond the declared surface
+      # (dist, package.json, README, LICENSE) ships to npm.
+      - name: Package lint (publint + tarball check)
+        run: |
+          pnpm exec publint
+          pnpm pack --out /tmp/pkg.tgz
+          tar -tzf /tmp/pkg.tgz | grep -v '^package/\(dist/\|package.json\|README.md\|LICENSE\)' \
+            && { echo "Unexpected files in tarball"; exit 1; } || true
+
+      - name: Test with coverage
+        run: pnpm test:coverage
+
+  secret-scan:
+    uses: perawallet/.github/.github/workflows/secret-scan.yml@v1
+    permissions:
+      contents: read
+
+  actionlint:
+    uses: perawallet/.github/.github/workflows/actionlint.yml@v1
+    permissions:
+      contents: read
+
+  pnpm-audit:
+    uses: perawallet/.github/.github/workflows/pnpm-audit.yml@v1
+    permissions:
+      contents: read
+
+  dependency-review:
+    uses: perawallet/.github/.github/workflows/dependency-review.yml@v1
+    permissions:
+      contents: read
+
+  ci-passed:
+    name: ci-passed
+    if: always()
+    needs: [checks, secret-scan, actionlint, pnpm-audit, dependency-review]
+    runs-on: ubuntu-24.04
+    permissions: {}
+    steps:
+      - name: Fail if a required job failed or was cancelled
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for r in $RESULTS; do
+            case "$r" in success|skipped) ;; *) echo "::error::a required job ended with $r"; exit 1 ;; esac
+          done
