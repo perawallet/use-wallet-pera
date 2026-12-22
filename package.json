@@ -57,7 +57,7 @@
     "algosdk": "3.9.0",
     "eslint-plugin-unused-imports": "4.4.1",
     "jsdom": "^31.2.0",
-    "oxfmt": "^0.82.0",
+    "oxfmt": "^0.83.0",
     "oxlint": "^1.97.0",
     "oxlint-tsgolint": "^7.0.2009",
     "publint": "^0.3.25",
